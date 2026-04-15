@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCERT Books Store - CBSE Textbooks</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Particles Container -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-book-open"></i>
+                    <span>NCERT Store</span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#books">Books</a></li>
+                    <li><a href="#classes">Classes</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Premium NCERT Books<br><span>for CBSE Students</span></h1>
+            <p>Latest 2024 edition textbooks at unbeatable prices. Free delivery across India! 💫</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToBooks()">
+                    <i class="fas fa-shopping-bag"></i> Shop Now
+                </button>
+                <button class="btn-secondary" onclick="scrollToClasses()">View All Classes</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="floating-books">
+                <div class="book book1"></div>
+                <div class="book book2"></div>
+                <div class="book book3"></div>
+                <div class="book book4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Books Section -->
+    <section id="books" class="books-section">
+        <div class="container">
+            <h2 class="section-title">🔥 Featured NCERT Books</h2>
+            <div class="filter-chips">
+                <span class="chip active" onclick="filterBooks('all')">All Books</span>
+                <span class="chip" onclick="filterBooks('10')">Class 10</span>
+                <span class="chip" onclick="filterBooks('12')">Class 12</span>
+                <span class="chip" onclick="filterBooks('11')">Class 11</span>
+            </div>
+            <div class="books-grid" id="booksGrid">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Classes Section -->
+    <section id="classes" class="classes-section">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">📚 Books by Class</h2>
+            <div class="classes-grid">
+                <div class="class-card" data-class="1">
+                    <i class="fas fa-users"></i>
+                    <h3>Class 1</h3>
+                    <p>Foundation</p>
+                </div>
+                <div class="class-card" data-class="5">
+                    <i class="fas fa-users"></i>
+                    <h3>Class 5</h3>
+                    <p>Primary</p>
+                </div>
+                <div class="class-card" data-class="8">
+                    <i class="fas fa-users"></i>
+                    <h3>Class 8</h3>
+                    <p>Middle School</p>
+                </div>
+                <div class="class-card" data-class="10">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Class 10</h3>
+                    <p>Board Exams</p>
+                </div>
+                <div class="class-card" data-class="11">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Class 11</h3>
+                    <p>Senior Prep</p>
+                </div>
+                <div class="class-card" data-class="12">
+                    <i class="fas fa-crown"></i>
+                    <h3>Class 12</h3>
+                    <p>Board Exams</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-shopping-cart"></i> Shopping Cart</h2>
+                <span class="close" id="closeModal">&times;</span>
+            </div>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <h3>Total: ₹<span id="cartTotal">0</span></h3>
+                </div>
+                <button class="btn-primary full-width" onclick="checkout()">
+                    <i class="fas fa-credit-card"></i> Proceed to Checkout
+                </button>
+                <button class="btn-secondary full-width" onclick="clearCart()">
+                    Clear Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">📞 Contact Us</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <h3>+91 98765 43210</h3>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>info@ncertstore.com</h3>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Delhi, India</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-book-open"></i> NCERT Store</h3>
+                    <p>✅ Authentic CBSE Textbooks<br>✅ Latest Editions 2024<br>✅ Free Delivery India</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#books">Books</a>
+                    <a href="#classes">Classes</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 NCERT Store. All rights reserved. | Made with ❤️ for students</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
